@@ -700,6 +700,8 @@
   function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.40;cx=W*.5;cy=H*.5}
   size(); addEventListener('resize',size);
   const SEOUL=[37.57,126.98];
+  const KOREA=[[39.85,124.35],[40.45,124.9],[41.0,126.0],[41.75,127.1],[41.45,128.2],[42.0,128.9],[42.4,129.7],[42.3,130.65],[41.8,129.8],[40.85,129.7],[40.1,128.6],[39.8,127.6],[39.2,127.5],[38.6,128.35],[37.9,128.85],[37.0,129.4],[36.0,129.6],[35.5,129.4],[35.1,129.05],[34.85,128.5],[34.7,127.6],[34.4,126.5],[34.9,126.2],[35.6,126.45],[36.0,126.6],[36.9,126.2],[37.45,126.6],[37.75,126.2],[37.9,125.2],[38.6,125.2],[39.0,125.4],[39.5,124.9]];
+  const JEJU=[[33.55,126.2],[33.55,126.95],[33.25,126.9],[33.2,126.2]];
   const DEST=[[37.77,-122.42],[47.61,-122.33],[40.71,-74.0],[34.05,-118.24],[19.43,-99.13],[14.63,-90.51],[-23.55,-46.63],[51.51,-0.13],[50.11,8.68],[25.2,55.27],[-1.29,36.82],[12.97,77.59],[21.03,105.85],[-6.2,106.85],[1.35,103.82],[-33.87,151.21],[35.68,139.69],[21.31,-157.86],[41.59,-93.62],[22.32,114.17]];
   const vec=(la,lo)=>[Math.cos(la*D)*Math.cos(lo*D),Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D)];
   const ll=v=>[Math.asin(Math.max(-1,Math.min(1,v[2])))/D,Math.atan2(v[1],v[0])/D];
@@ -747,6 +749,10 @@
           const w=1-Math.abs(k-c)/7;ctx.strokeStyle=`rgba(212,60,38,${.85*w*fade})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
       }
     }
+    // Korean peninsula (simplified outline) + Jeju
+    const drawLand=(pts)=>{ctx.beginPath();let first=true;for(const p of pts){const q=proj(p[0],p[1]);if(first){ctx.moveTo(q.x,q.y);first=false}else ctx.lineTo(q.x,q.y)}ctx.closePath();
+      ctx.fillStyle='rgba(246,242,234,.92)';ctx.fill();ctx.fillStyle='rgba(212,60,38,.2)';ctx.fill();ctx.strokeStyle='rgba(212,60,38,.75)';ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke()};
+    drawLand(KOREA);drawLand(JEJU);
     // origin point (no label)
     const s=proj(...SEOUL);
     ctx.fillStyle='#d43c26';ctx.beginPath();ctx.arc(s.x,s.y,3.2,0,7);ctx.fill();
