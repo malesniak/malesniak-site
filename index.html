@@ -13,9 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#0c0d0f; --ink-2:#131518; --ink-3:#1a1d21; --line:#262a30;
-    --paper:#ece6da; --paper-dim:#a8a296; --paper-faint:#6d6960;
-    --red:#e2452f; --red-soft:rgba(226,69,47,.12);
+    --ink:#f6f2ea; --ink-2:#eee8dc; --ink-3:#e6dfd1; --line:#dcd4c4;
+    --paper:#1a1b1d; --paper-dim:#4d4a45; --paper-faint:#8b8579;
+    --red:#d43c26; --red-soft:rgba(212,60,38,.10);
     --cyan:#3ef0d0; --magenta:#ff3d8b;
     --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
     --mono:"JetBrains Mono",ui-monospace,monospace; --kr:"Noto Serif KR",serif;
@@ -24,7 +24,7 @@
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{word-break:keep-all;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.025;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
@@ -34,7 +34,7 @@
 
   /* nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-  nav.scrolled{background:rgba(12,13,15,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav.scrolled{background:rgba(246,242,234,.86);backdrop-filter:blur(14px);border-color:var(--line)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
   .mark{font-family:var(--mono);font-weight:500;font-size:16px;letter-spacing:.22em}
   .mark span{color:var(--red)}
@@ -91,7 +91,7 @@
   .niche li::before{content:"→ ";color:var(--red)}
 
   /* FRRI */
-  #frri{background:#07080a;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #frri{--ink:#07080a;--ink-2:#131518;--line:#262a30;--paper:#ece6da;--paper-dim:#a8a296;--paper-faint:#6d6960;--red:#e2452f;color:var(--paper);background:#07080a;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
   #frri::before{content:"";position:absolute;inset:0;background:
     linear-gradient(rgba(62,240,208,.04) 1px,transparent 1px) 0 0/100% 28px,
     linear-gradient(90deg,rgba(62,240,208,.04) 1px,transparent 1px) 0 0/28px 100%;pointer-events:none}
@@ -211,11 +211,11 @@
 
   /* maxims */
   .maxim{display:flex;align-items:center;gap:48px;margin-top:96px;padding-top:40px;border-top:1px solid var(--line);flex-wrap:wrap}
-  .maxim .ko{font-family:var(--kr);font-weight:600;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:.04em;color:rgba(236,230,218,.16)}
+  .maxim .ko{font-family:var(--kr);font-weight:600;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:.04em;color:rgba(26,27,29,.13)}
   .maxim .hz{font-family:var(--kr);font-size:15px;letter-spacing:.5em;color:var(--red);margin-top:14px}
   .maxim .en{color:var(--paper-dim);font-size:16px;max-width:380px;border-left:1px solid var(--line);padding-left:28px}
   .maxim .en em{display:block;font-family:var(--serif);font-size:21px;color:var(--paper);margin-bottom:6px}
-  .bg-hz{font-size:.26em;letter-spacing:.5em;text-align:right;margin-top:.1em;color:rgba(226,69,47,.06)}
+  .bg-hz{font-size:.26em;letter-spacing:.5em;text-align:right;margin-top:.1em;color:rgba(212,60,38,.10)}
 
   /* writing */
   .posts{border-top:1px solid var(--line)}
@@ -229,8 +229,8 @@
   .all-posts{display:inline-block;margin-top:32px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px}
 
   .gstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-  .gstrip a{display:block;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
-  .gstrip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5);transition:filter .4s,transform .6s}
+  .gstrip a{display:block;position:relative;height:0;padding-bottom:125%;overflow:hidden;border:1px solid var(--line)}
+  .gstrip img{position:absolute;inset:0;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5);transition:filter .4s,transform .6s}
   .gstrip a:hover img{filter:none;transform:scale(1.04)}
   @media(max-width:700px){.gstrip{grid-template-columns:repeat(3,1fr)}.gstrip a:nth-child(n+4){display:none}}
 
@@ -252,7 +252,7 @@
   .socials a{color:var(--paper-dim);border-bottom:1px solid var(--line);padding-bottom:4px}
   .socials a:hover{color:var(--red);border-color:var(--red)}
   footer{display:flex;justify-content:space-between;margin-top:120px;padding-top:28px;border-top:1px solid var(--line)}
-  .bg-kr{position:absolute;right:-2%;bottom:2%;font-family:var(--kr);font-size:clamp(110px,17vw,260px);white-space:nowrap;letter-spacing:.04em;color:rgba(236,230,218,.025);line-height:1;pointer-events:none;font-weight:600}
+  .bg-kr{position:absolute;right:-2%;bottom:2%;font-family:var(--kr);font-size:clamp(110px,17vw,260px);white-space:nowrap;letter-spacing:.04em;color:rgba(26,27,29,.035);line-height:1;pointer-events:none;font-weight:600}
 
   /* reveal */
   .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -517,8 +517,8 @@
           <defs>
             <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2452f"/></marker>
           </defs>
-          <circle cx="260" cy="260" r="246" stroke="#3a3f46" stroke-dasharray="2 7"/>
-          <circle cx="260" cy="260" r="176" stroke="#3a3f46"/>
+          <circle cx="260" cy="260" r="246" stroke="#c8bfae" stroke-dasharray="2 7"/>
+          <circle cx="260" cy="260" r="176" stroke="#c8bfae"/>
           <circle cx="260" cy="260" r="104" stroke="#e2452f" stroke-opacity=".6"/>
           <circle cx="260" cy="260" r="104" fill="#e2452f" fill-opacity=".05"/>
           <!-- inward signal arrows -->
@@ -526,7 +526,7 @@
             <path d="M260 22 L260 78"/><path d="M466 380 L418 352"/><path d="M54 380 L102 352"/>
           </g>
           <!-- core: pentagon -->
-          <g font-family="JetBrains Mono" font-size="10.5" letter-spacing="1" fill="#ece6da" text-anchor="middle">
+          <g font-family="JetBrains Mono" font-size="10.5" letter-spacing="1" fill="#1a1b1d" text-anchor="middle">
             <polygon points="260,186 330,237 303,319 217,319 190,237" fill="#e2452f" fill-opacity=".08" stroke="#e2452f" stroke-opacity=".55"/>
             <circle cx="260" cy="186" r="4" fill="#e2452f"/><circle cx="330" cy="237" r="4" fill="#e2452f"/><circle cx="303" cy="319" r="4" fill="#e2452f"/><circle cx="217" cy="319" r="4" fill="#e2452f"/><circle cx="190" cy="237" r="4" fill="#e2452f"/>
             <text x="260" y="176">LEADERSHIP</text>
@@ -536,13 +536,13 @@
             <text x="174" y="232" text-anchor="end">INVEST</text>
           </g>
           <!-- supporting -->
-          <g font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#a8a296" text-anchor="middle">
-            <rect x="196" y="74" width="128" height="22" fill="#131518" stroke="#3a3f46"/><text x="260" y="89">BIZ DEV</text>
-            <rect x="350" y="352" width="128" height="22" fill="#131518" stroke="#3a3f46" transform="rotate(-30 414 363)"/><text x="414" y="367" transform="rotate(-30 414 363)">PARTNERSHIPS</text>
-            <rect x="42" y="352" width="128" height="22" fill="#131518" stroke="#3a3f46" transform="rotate(30 106 363)"/><text x="106" y="367" transform="rotate(30 106 363)">OPEN INNOVATION</text>
+          <g font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#4d4a45" text-anchor="middle">
+            <rect x="196" y="74" width="128" height="22" fill="#f6f2ea" stroke="#c8bfae"/><text x="260" y="89">BIZ DEV</text>
+            <rect x="350" y="352" width="128" height="22" fill="#f6f2ea" stroke="#c8bfae" transform="rotate(-30 414 363)"/><text x="414" y="367" transform="rotate(-30 414 363)">PARTNERSHIPS</text>
+            <rect x="42" y="352" width="128" height="22" fill="#f6f2ea" stroke="#c8bfae" transform="rotate(30 106 363)"/><text x="106" y="367" transform="rotate(30 106 363)">OPEN INNOVATION</text>
           </g>
           <!-- external -->
-          <g font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#6d6960" text-anchor="middle">
+          <g font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#8b8579" text-anchor="middle">
             <text x="260" y="10">CUSTOMERS</text>
             <text x="490" y="430" text-anchor="end">VENDORS</text>
             <text x="30" y="430" text-anchor="start">PARTNERS</text>
@@ -580,12 +580,12 @@
       <div class="hunt-grid">
         <div class="hunt-card rv">
           <svg viewBox="0 0 240 110" class="hunt-ill" fill="none" aria-hidden="true">
-            <path d="M20 20 Q120 110 220 20" stroke="#6d6960"/>
-            <g stroke="#3a3f46">
+            <path d="M20 20 Q120 110 220 20" stroke="#8b8579"/>
+            <g stroke="#c8bfae">
               <path d="M40 30 L60 90"/><path d="M70 40 L80 96"/><path d="M100 46 L102 100"/><path d="M140 46 L138 100"/><path d="M170 40 L160 96"/><path d="M200 30 L180 90"/>
               <path d="M30 40 Q120 100 210 40"/><path d="M45 60 Q120 112 195 60"/><path d="M60 80 Q120 120 180 80"/>
             </g>
-            <g fill="#ece6da"><circle cx="78" cy="62" r="2.5"/><circle cx="116" cy="78" r="2.5"/><circle cx="150" cy="66" r="2.5"/><circle cx="96" cy="90" r="2"/><circle cx="134" cy="92" r="2"/><circle cx="165" cy="80" r="2"/></g>
+            <g fill="#1a1b1d"><circle cx="78" cy="62" r="2.5"/><circle cx="116" cy="78" r="2.5"/><circle cx="150" cy="66" r="2.5"/><circle cx="96" cy="90" r="2"/><circle cx="134" cy="92" r="2"/><circle cx="165" cy="80" r="2"/></g>
           </svg>
           <div class="hunt-step">The fisherman · when you need breadth</div>
           <h4>Casting a wide net</h4>
@@ -597,8 +597,8 @@
           <svg viewBox="0 0 240 110" class="hunt-ill" fill="none" aria-hidden="true">
             <path d="M40 74 Q70 40 130 44 Q180 46 196 70 Q204 58 222 54 Q214 70 222 86 Q204 82 196 76 Q170 98 110 94 Q60 92 40 74Z" stroke="#e2452f" fill="#e2452f" fill-opacity=".07"/>
             <circle cx="70" cy="66" r="2.5" fill="#e2452f"/>
-            <path d="M10 14 L92 58" stroke="#ece6da" stroke-width="1.5"/><path d="M92 58 L80 48 M92 58 L78 58" stroke="#ece6da" stroke-width="1.5"/>
-            <path d="M0 102 Q30 96 60 102 T120 102 T180 102 T240 102" stroke="#3a3f46"/>
+            <path d="M10 14 L92 58" stroke="#1a1b1d" stroke-width="1.5"/><path d="M92 58 L80 48 M92 58 L78 58" stroke="#1a1b1d" stroke-width="1.5"/>
+            <path d="M0 102 Q30 96 60 102 T120 102 T180 102 T240 102" stroke="#c8bfae"/>
           </svg>
           <div class="hunt-step">The harpooner · when you need one key player</div>
           <h4>Hunting whales</h4>
@@ -712,22 +712,22 @@
     lon0=(140+12*Math.sin(ms*.00006))*D;
     ctx.clearRect(0,0,W,H);
     const g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.25);
-    g.addColorStop(0,'rgba(236,230,218,.06)');g.addColorStop(.75,'rgba(236,230,218,.015)');g.addColorStop(1,'rgba(226,69,47,0)');
+    g.addColorStop(0,'rgba(255,255,255,.7)');g.addColorStop(.75,'rgba(255,255,255,.25)');g.addColorStop(1,'rgba(255,255,255,0)');
     ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
-    ctx.strokeStyle='rgba(236,230,218,.14)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
-    for(let la=-60;la<=60;la+=30){const p=[];for(let lo=-180;lo<=180;lo+=4)p.push([la,lo]);line(p,'rgba(236,230,218,.06)',1)}
-    for(let lo=-180;lo<180;lo+=30){const p=[];for(let la=-90;la<=90;la+=4)p.push([la,lo]);line(p,'rgba(236,230,218,.06)',1)}
-    for(const d of dots){const q=proj(d[0],d[1]);if(q.z>0){ctx.fillStyle=`rgba(236,230,218,${.05+q.z*.22})`;ctx.fillRect(q.x,q.y,1.2,1.2)}}
+    ctx.strokeStyle='rgba(26,27,29,.16)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    for(let la=-60;la<=60;la+=30){const p=[];for(let lo=-180;lo<=180;lo+=4)p.push([la,lo]);line(p,'rgba(26,27,29,.07)',1)}
+    for(let lo=-180;lo<180;lo+=30){const p=[];for(let la=-90;la<=90;la+=4)p.push([la,lo]);line(p,'rgba(26,27,29,.07)',1)}
+    for(const d of dots){const q=proj(d[0],d[1]);if(q.z>0){ctx.fillStyle=`rgba(26,27,29,${.04+q.z*.18})`;ctx.fillRect(q.x,q.y,1.2,1.2)}}
     // bridges: permanent spans with two-way traffic
     for(const a of arcs){
       const n=a.pts.length-1;
       const fade=still?1:Math.min(1,Math.max(0,(ms-a.start*.35)/1800));
       if(fade<=0) continue;
-      line(a.pts,`rgba(226,69,47,${.32*fade})`,1.1);
+      line(a.pts,`rgba(212,60,38,${.38*fade})`,1.1);
       // destination node
       const e=proj(a.dest[0],a.dest[1]);
-      if(e.vis){ctx.fillStyle=`rgba(236,230,218,${.55*fade})`;ctx.beginPath();ctx.arc(e.x,e.y,2,0,7);ctx.fill();
-        ctx.strokeStyle=`rgba(236,230,218,${.15*fade})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(e.x,e.y,5,0,7);ctx.stroke()}
+      if(e.vis){ctx.fillStyle=`rgba(26,27,29,${.6*fade})`;ctx.beginPath();ctx.arc(e.x,e.y,2,0,7);ctx.fill();
+        ctx.strokeStyle=`rgba(26,27,29,${.15*fade})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(e.x,e.y,5,0,7);ctx.stroke()}
       if(still) continue;
       // soft pulses travelling both ways
       const period=a.dur*2.2;
@@ -735,17 +735,17 @@
         let t=(((ms+a.start)/period)+off)%1; if(dir<0) t=1-t;
         const c=Math.floor(t*n);
         for(let k=Math.max(0,c-6);k<=Math.min(n-1,c+6);k++){const p=proj(...a.pts[k]),q=proj(...a.pts[k+1]);if(!p.vis||!q.vis)continue;
-          const w=1-Math.abs(k-c)/7;ctx.strokeStyle=`rgba(255,190,170,${.55*w*fade})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+          const w=1-Math.abs(k-c)/7;ctx.strokeStyle=`rgba(212,60,38,${.85*w*fade})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
       }
     }
     // seoul
     const s=proj(...SEOUL);const pu=still?0:(ms%2400)/2400;
     for(const off of [0,.5]){const k=(pu+off)%1;ctx.strokeStyle=`rgba(226,69,47,${.8*(1-k)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(s.x,s.y,6+k*30,0,7);ctx.stroke()}
-    ctx.fillStyle='#e2452f';ctx.shadowColor='#e2452f';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(s.x,s.y,5.5,0,7);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#d43c26';ctx.shadowColor='rgba(212,60,38,.6)';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(s.x,s.y,5.5,0,7);ctx.fill();ctx.shadowBlur=0;
     ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,2,0,7);ctx.fill();
     if(innerWidth>=700){ctx.strokeStyle='rgba(226,69,47,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x+10,s.y+10);ctx.lineTo(s.x+40,s.y+40);ctx.lineTo(s.x+120,s.y+40);ctx.stroke();
-    ctx.textAlign='left';ctx.fillStyle='#ece6da';ctx.font='500 13px "JetBrains Mono",monospace';ctx.fillText('SEOUL',s.x+48,s.y+32);
-    ctx.fillStyle='#e2452f';ctx.font='600 15px "Noto Serif KR",serif';ctx.fillText('서울',s.x+48,s.y+60);}
+    ctx.textAlign='left';ctx.fillStyle='#1a1b1d';ctx.font='500 13px "JetBrains Mono",monospace';ctx.fillText('SEOUL',s.x+48,s.y+32);
+    ctx.fillStyle='#d43c26';ctx.font='600 15px "Noto Serif KR",serif';ctx.fillText('서울',s.x+48,s.y+60);}
     if(!still) requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

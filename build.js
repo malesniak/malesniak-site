@@ -49,13 +49,13 @@ const shell = (title, desc, body) => `<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0c0d0f;--ink-2:#131518;--line:#262a30;--paper:#ece6da;--paper-dim:#a8a296;--paper-faint:#6d6960;--red:#e2452f;
+:root{--ink:#f6f2ea;--ink-2:#eee8dc;--line:#dcd4c4;--paper:#1a1b1d;--paper-dim:#4d4a45;--paper-faint:#8b8579;--red:#d43c26;
 --serif:"Fraunces",Georgia,serif;--sans:"Inter",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--kr:"Noto Serif KR",serif}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
-nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(12,13,15,.85);backdrop-filter:blur(14px);z-index:10}
+nav{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(246,242,234,.88);backdrop-filter:blur(14px);z-index:10}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
 .mark{font-family:var(--mono);font-weight:500;font-size:16px;letter-spacing:.22em}.mark span{color:var(--red)}
 .links{display:flex;gap:30px;font-size:14px;color:var(--paper-dim)}.links a:hover,.links a.on{color:var(--paper)}
@@ -77,7 +77,7 @@ article h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.5vw,6
 article .sub{font-size:20px;color:var(--paper-dim);line-height:1.5}
 article .meta{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 .cover{width:100%;margin:48px 0 0;border:1px solid var(--line)}
-.body{margin-top:48px;font-size:18.5px;line-height:1.75;color:#ddd6c9}
+.body{margin-top:48px;font-size:18.5px;line-height:1.75;color:#2a2926}
 .body>*+*{margin-top:1.15em}
 .body h2{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.015em;line-height:1.2;margin-top:2em;color:var(--paper)}
 .body h3{font-family:var(--serif);font-weight:400;font-size:24px;margin-top:1.6em;color:var(--paper)}
