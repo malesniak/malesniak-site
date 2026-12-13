@@ -155,7 +155,7 @@ if (photos.length) {
 .lb .x{top:10px;right:16px;font-size:22px}.lb .pv{left:8px}.lb .nx{right:8px}
 .lb button:hover{color:var(--red)}
 </style>
-<div class="wrap head"><div class="label"><b>●</b> Gallery</div><h1 class="big">Twenty years, <em>in frames.</em></h1></div>
+<div class="wrap head"><div class="label"><b>●</b> Gallery</div><h1 class="big">Twenty years <em>and running.</em></h1></div>
 <div class="wrap"><div class="gwrap">${tiles}</div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">←</button><img alt=""><button class="nx" aria-label="Next">→</button><div class="cap"></div></div>
 <script>
