@@ -89,16 +89,26 @@ article .meta{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 .body pre{background:var(--ink-2);border:1px solid var(--line);padding:18px;overflow:auto}.body pre code{background:none;padding:0}
 .body hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
 .back{display:inline-block;margin-top:72px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px}
+.nav-r{display:flex;align-items:center;gap:14px}
+.lang{display:flex;border:1px solid var(--line);background:none;cursor:pointer;font-family:var(--mono);font-size:12px;padding:0}
+.lang span{padding:8px 10px;color:var(--paper-faint)}.lang span.on{background:var(--paper);color:var(--ink)}
+html[lang="ko"] h1.big{font-family:var(--kr);font-weight:600;letter-spacing:-.04em}html[lang="ko"] h1.big em{font-style:normal}
 footer{max-width:1180px;margin:120px auto 0;padding:28px 32px 48px;display:flex;justify-content:space-between;border-top:1px solid var(--line)}
 @media(max-width:800px){.links{display:none}.post{grid-template-columns:1fr 30px;gap:6px 20px}.post .date{grid-column:1/-1}.head{padding:80px 0 48px}article{padding-top:70px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap"><a href="/" class="mark">MALESNIAK<span>.</span></a>
-<div class="links"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#work">Work</a><a href="/#ecosystems">Building Ecosystems</a><a href="/blog/">Writing</a><a href="/gallery/">Gallery</a></div>
-<a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="label" style="color:var(--paper)">LinkedIn ↗</a></div></nav>
+<div class="links"><a href="/#about" data-ko="소개">About</a><a href="/#projects" data-ko="프로젝트">Projects</a><a href="/#work" data-ko="경력">Work</a><a href="/#ecosystems" data-ko="생태계 구축">Building Ecosystems</a><a href="/blog/" data-ko="글">Writing</a><a href="/gallery/" data-ko="갤러리">Gallery</a></div>
+<div class="nav-r"><button class="lang" id="lang" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="ko">한</span></button><a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="label" style="color:var(--paper)">LinkedIn ↗</a></div></div></nav>
 ${body}
 <footer class="label"><span>© ${new Date().getFullYear()} MALESNIAK</span><span>Seoul · 서울</span></footer>
+<script>
+(()=>{const els=[...document.querySelectorAll('[data-ko]')];els.forEach(e=>e.dataset.en=e.innerHTML);const btn=document.getElementById('lang');
+function set(l){els.forEach(e=>{e.innerHTML=l==='ko'?e.dataset.ko:e.dataset.en});document.documentElement.lang=l;btn.querySelectorAll('span').forEach(s=>s.classList.toggle('on',s.dataset.l===l));try{localStorage.setItem('lang',l)}catch(e){}}
+let l=new URLSearchParams(location.search).get('lang');if(!l){try{l=localStorage.getItem('lang')}catch(e){}}if(!l)l=(navigator.language||'').toLowerCase().startsWith('ko')?'ko':'en';
+set(l==='ko'?'ko':'en');btn.addEventListener('click',()=>set(document.documentElement.lang==='ko'?'en':'ko'));})();
+</script>
 </body>
 </html>`;
 
@@ -129,7 +139,7 @@ if (posts.length) {
 // blog index
 fs.mkdirSync(path.join(OUT, 'blog'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'blog', 'index.html'), shell('Writing — MALESNIAK', 'Notes from the field: technology, telecom, AI and Korea.', `
-<div class="wrap head"><div class="label"><b>●</b> Writing</div><h1 class="big">Notes from <em>the field.</em></h1></div>
+<div class="wrap head"><div class="label" data-ko="<b>●</b> 글"><b>●</b> Writing</div><h1 class="big" data-ko="<em>현장</em>의 기록.">Notes from <em>the field.</em></h1></div>
 <div class="wrap"><div class="posts">${posts.length ? posts.map(row).join('\n') : '<p class="empty">Posts are on their way.</p>'}</div></div>`));
 
 
@@ -155,7 +165,7 @@ if (photos.length) {
 .lb .x{top:10px;right:16px;font-size:22px}.lb .pv{left:8px}.lb .nx{right:8px}
 .lb button:hover{color:var(--red)}
 </style>
-<div class="wrap head"><div class="label"><b>●</b> Gallery</div><h1 class="big">Twenty years <em>and running.</em></h1></div>
+<div class="wrap head"><div class="label" data-ko="<b>●</b> 갤러리"><b>●</b> Gallery</div><h1 class="big" data-ko="20년, <em>그리고 계속.</em>">Twenty years <em>and running.</em></h1></div>
 <div class="wrap"><div class="gwrap">${tiles}</div></div>
 <div class="lb" id="lb"><button class="x" aria-label="Close">✕</button><button class="pv" aria-label="Previous">←</button><img alt=""><button class="nx" aria-label="Next">→</button><div class="cap"></div></div>
 <script>
@@ -180,13 +190,13 @@ for (const p of posts) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'index.html'), shell(`${p.title} — MALESNIAK`, p.summary || p.title, `
 <article>
-  <a href="/blog/" class="label"><b>←</b> Writing</a>
+  <a href="/blog/" class="label" data-ko="<b>←</b> 글 목록"><b>←</b> Writing</a>
   <h1>${esc(p.title)}</h1>
   ${p.summary && !dupSummary(p) ? `<p class="sub">${esc(p.summary)}</p>` : ''}
   <div class="meta label">${longDate(p.date)} · Michael A. Lesniak</div>
   ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ''}
   <div class="body">${p.html}</div>
-  <a href="/blog/" class="back">← All writing</a>
+  <a href="/blog/" class="back" data-ko="← 전체 글 보기">← All writing</a>
 </article>`));
 }
 
