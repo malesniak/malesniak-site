@@ -16,7 +16,6 @@
     --ink:#f6f2ea; --ink-2:#eee8dc; --ink-3:#e6dfd1; --line:#dcd4c4;
     --paper:#1a1b1d; --paper-dim:#4d4a45; --paper-faint:#8b8579;
     --red:#d43c26; --red-soft:rgba(212,60,38,.10);
-    --cyan:#3ef0d0; --magenta:#ff3d8b;
     --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
     --mono:"JetBrains Mono",ui-monospace,monospace; --kr:"Noto Serif KR",serif;
     --max:1180px;
@@ -96,45 +95,14 @@
   .niche li{padding:8px 0;border-top:1px dashed var(--line)}
   .niche li::before{content:"→ ";color:var(--red)}
 
-  /* FRRI */
-  #frri{--ink:#07080a;--ink-2:#131518;--line:#262a30;--paper:#ece6da;--paper-dim:#a8a296;--paper-faint:#6d6960;--red:#e2452f;color:var(--paper);background:#07080a;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  #frri::before{content:"";position:absolute;inset:0;background:
-    linear-gradient(rgba(62,240,208,.04) 1px,transparent 1px) 0 0/100% 28px,
-    linear-gradient(90deg,rgba(62,240,208,.04) 1px,transparent 1px) 0 0/28px 100%;pointer-events:none}
-  .frri-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;position:relative}
-  .frri-tag{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
-  .frri-title{font-family:var(--mono);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.03em;margin:22px 0 10px}
-  .frri-title .c{color:var(--cyan);text-shadow:0 0 24px rgba(62,240,208,.45)}
-  .frri-title .m{color:var(--magenta);text-shadow:0 0 24px rgba(255,61,139,.4)}
-  .frri-sub{font-family:var(--mono);font-size:14px;color:var(--paper-faint)}
-  .frri-copy{color:var(--paper-dim);margin:28px 0 32px;max-width:480px}
-  .frri-steps{display:grid;gap:1px;background:#1c2a2a;border:1px solid #1c2a2a;margin-bottom:36px}
-  .frri-step{background:#07080a;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:14.5px}
-  .frri-step .k{font-family:var(--mono);color:var(--cyan)}
-  .frri-step b{font-weight:500;color:var(--paper)}
-  .frri-step span{color:var(--paper-faint)}
-  .btn-cyan{border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
-  .btn-cyan:hover{background:var(--cyan);color:#07080a;box-shadow:0 0 30px rgba(62,240,208,.35)}
-
-  .term{border:1px solid #1f3332;background:linear-gradient(180deg,#0b1213,#080b0c);box-shadow:0 0 0 1px rgba(62,240,208,.05),0 40px 80px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(62,240,208,.25);font-family:var(--mono);font-size:12.5px}
-  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1f3332;color:var(--paper-faint)}
-  .term-bar i{width:9px;height:9px;border-radius:50%;background:#253534}
-  .term-bar i:first-child{background:var(--magenta)}
-  .term-bar .t{margin-left:10px;letter-spacing:.06em}
-  .term-body{padding:22px 20px;display:grid;grid-template-columns:150px 1fr;gap:22px}
-  .regions div{padding:7px 10px;color:var(--paper-faint);border-left:2px solid transparent}
-  .regions div.on{color:var(--cyan);border-color:var(--cyan);background:rgba(62,240,208,.06)}
-  .lanes{display:grid;gap:12px}
-  .lane{border:1px solid #1a2928;padding:12px 14px}
-  .lane .h{display:flex;justify-content:space-between;color:var(--paper-dim);margin-bottom:10px}
-  .lane .h em{font-style:normal;color:var(--magenta)}
-  .bar{height:6px;background:#12201f;position:relative;overflow:hidden}
-  .bar::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,var(--cyan),rgba(62,240,208,.3))}
-  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
-  .tabs span{border:1px solid #1f3332;padding:5px 9px;color:var(--paper-faint);font-size:11px}
-  .tabs span.on{border-color:var(--cyan);color:var(--cyan)}
-  .cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
-  @keyframes blink{50%{opacity:0}}
+  /* FRRI card */
+  .proj-full{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--paper-faint);margin:-2px 0 16px;text-transform:uppercase}
+  .proj-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border-top:1px solid var(--line)}
+  .proj-steps>span{padding:14px 18px 0 0;font-size:14px;color:var(--paper-faint);line-height:1.45}
+  .proj-steps>span+span{padding-left:18px;border-left:1px solid var(--line)}
+  .proj-steps b{display:block;font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+  .proj-feature .proj-l{flex:1;min-width:280px;max-width:820px}
+  @media(max-width:700px){.proj-steps{grid-template-columns:1fr}.proj-steps>span+span{padding-left:0;border-left:0}}
 
   .proj-card{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;border:1px solid var(--line);background:var(--ink-2);padding:44px 36px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
   .proj-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .4s}
@@ -379,47 +347,26 @@
   </div>
 </section>
 
-<section id="frri">
-  <div class="wrap frri-grid">
-    <div>
-      <div class="frri-tag rv">// Project 01 · Side project</div>
-      <h2 class="frri-title rv"><span class="c">Fake Rabbit</span><br><span class="m">Real</span> Intelligence</h2>
-      <div class="frri-sub rv">FRRI — External Affairs Intelligence Dashboard</div>
-      <p class="frri-copy rv" data-ko="재미로 만든 지정학 뉴스 모니터입니다. 엄선한 뉴스, 정부, 싱크탱크, NGO 소스를 원어 그대로 지켜보고, 그 소스가 실제로 발행한 내용만 보여줍니다.">A geopolitical news monitor I built for fun. FRRI watches a curated directory of news, government, think-tank and NGO sources, in their original languages, and surfaces only what those sources actually published.</p>
-      <div class="frri-steps rv">
-        <div class="frri-step"><span class="k">01</span><div data-ko="&lt;b&gt;Scan&lt;/b&gt; &lt;span&gt;— 세계은행 권역별로 선별한 소스&lt;/span&gt;"><b>Scan</b> <span>— curated sources by World Bank region</span></div></div>
-        <div class="frri-step"><span class="k">02</span><div data-ko="&lt;b&gt;Deep-read&lt;/b&gt; &lt;span&gt;— 전문을 읽고 무관한 항목은 제외&lt;/span&gt;"><b>Deep-read</b> <span>— full pages read, irrelevant items dropped</span></div></div>
-        <div class="frri-step"><span class="k">03</span><div data-ko="&lt;b&gt;Verify&lt;/b&gt; &lt;span&gt;— 모든 시그널을 원 출처와 대조&lt;/span&gt;"><b>Verify</b> <span>— every signal checked against its source</span></div></div>
-      </div>
-      <a href="https://frri.malesniak.com" target="_blank" rel="noopener" class="btn btn-cyan rv">Open FRRI ↗</a>
-    </div>
-
-    <div class="term rv" aria-hidden="true">
-      <div class="term-bar"><i></i><i></i><i></i><span class="t">FRRI://external-affairs</span></div>
-      <div class="term-body">
-        <div class="regions">
-          <div class="on">East Asia &amp; Pacific</div>
-          <div>Latin America &amp; Carib.</div>
-          <div>North America</div>
-          <div>South Asia</div>
-          <div>Europe &amp; Central Asia</div>
-          <div>Middle East &amp; N. Africa</div>
-          <div>Sub-Saharan Africa</div>
-        </div>
-        <div class="lanes">
-          <div class="tabs"><span class="on">Intelligence</span><span>CAFTA-DR</span><span>US State</span><span>Think Tanks</span><span>NGO</span></div>
-          <div class="lane"><div class="h"><span>P · Political</span><em>scanning</em></div><div class="bar" style="--w:78%"></div></div>
-          <div class="lane"><div class="h"><span>E · Economic</span><em>deep-read</em></div><div class="bar" style="--w:54%"></div></div>
-          <div class="lane"><div class="h"><span>S · Social</span><em>verify</em></div><div class="bar" style="--w:36%"></div></div>
-          <div class="lane"><div class="h"><span>T · Technological</span><em>queued</em></div><div class="bar" style="--w:18%"></div></div>
-          <div style="color:var(--paper-faint);padding-top:4px">&gt; sources: native-language · live translation <span class="cursor"></span></div>
+<section id="frri" style="padding:40px 0 0">
+  <div class="wrap">
+    <a class="proj-card proj-feature rv" href="https://frri.malesniak.com" target="_blank" rel="noopener">
+      <div class="proj-l">
+        <span class="label"><b>//</b> Project 01 · Side project</span>
+        <h3>FRRI</h3>
+        <div class="proj-full">Fake Rabbit Real Intelligence · External affairs intelligence dashboard</div>
+        <p class="proj-desc" data-ko="재미로 만든 지정학 뉴스 모니터입니다. 엄선한 뉴스, 정부, 싱크탱크, NGO 소스를 원어 그대로 지켜보고, 그 소스가 실제로 발행한 내용만 보여줍니다.">A geopolitical news monitor I built for fun. FRRI watches a curated directory of news, government, think-tank and NGO sources, in their original languages, and surfaces only what those sources actually published.</p>
+        <div class="proj-steps">
+          <span data-ko="&lt;b&gt;Scan&lt;/b&gt;세계은행 권역별로 선별한 소스"><b>Scan</b>Curated sources by World Bank region</span>
+          <span data-ko="&lt;b&gt;Deep-read&lt;/b&gt;전문을 읽고 무관한 항목은 제외"><b>Deep-read</b>Full pages read, irrelevant items dropped</span>
+          <span data-ko="&lt;b&gt;Verify&lt;/b&gt;모든 시그널을 원 출처와 대조"><b>Verify</b>Every signal checked against its source</span>
         </div>
       </div>
-    </div>
+      <span class="proj-go">Open FRRI ↗</span>
+    </a>
   </div>
 </section>
 
-<section id="next" style="padding:60px 0 40px">
+<section id="next" style="padding:20px 0 40px">
   <div class="wrap">
     <a class="proj-card rv" href="https://warren.ag" target="_blank" rel="noopener">
       <div class="proj-l">
