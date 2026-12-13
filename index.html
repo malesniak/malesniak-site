@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MALESNIAK — Michael A. Lesniak, Seoul</title>
+<meta name="description" content="MALESNIAK — Michael A. Lesniak: two decades inside Korea's technology ecosystem. Work, projects and writing.">
+<meta property="og:title" content="MALESNIAK — Michael A. Lesniak, Seoul">
+<meta property="og:description" content="Two decades building bridges between Korea and the world.">
+<meta property="og:url" content="https://www.malesniak.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0d0f; --ink-2:#131518; --ink-3:#1a1d21; --line:#262a30;
+    --paper:#ece6da; --paper-dim:#a8a296; --paper-faint:#6d6960;
+    --red:#e2452f; --red-soft:rgba(226,69,47,.12);
+    --cyan:#3ef0d0; --magenta:#ff3d8b;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace; --kr:"Noto Serif KR",serif;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{word-break:keep-all;background:var(--ink);color:var(--paper);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 32px}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-faint)}
+  .label b{color:var(--red);font-weight:500}
+  .kr{font-family:var(--kr)}
+
+  /* nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(12,13,15,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .mark{font-family:var(--mono);font-weight:500;font-size:16px;letter-spacing:.22em}
+  .mark span{color:var(--red)}
+  .links{display:flex;gap:34px;font-size:14px;color:var(--paper-dim)}
+  .links a:hover{color:var(--paper)}
+  .cta-sm{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:10px 16px;transition:all .2s}
+  .cta-sm:hover{border-color:var(--red);color:var(--red)}
+
+  /* hero */
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:140px 0 80px}
+  .hero-globe{position:absolute;right:max(-14vw,-200px);top:52%;transform:translateY(-50%);width:min(62vw,900px);aspect-ratio:1;pointer-events:none}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,8.4vw,128px);line-height:.95;letter-spacing:-.035em;max-width:11ch;position:relative}
+  .hero h1 em{font-style:italic;color:var(--red)}
+  .hero .kr-line{font-family:var(--kr);font-size:clamp(18px,2vw,24px);color:var(--paper-faint);margin-top:28px;letter-spacing:.02em}
+  .hero p.lede{font-size:clamp(18px,1.6vw,21px);color:var(--paper-dim);max-width:560px;margin-top:28px;line-height:1.55}
+  .hero-ctas{display:flex;gap:16px;margin-top:44px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;font-size:15px;font-weight:500;transition:all .25s}
+  .btn-red{background:var(--red);color:#fff}
+  .btn-red:hover{background:#f05a44;transform:translateY(-2px)}
+  .btn-ghost{border:1px solid var(--line);color:var(--paper)}
+  .btn-ghost:hover{border-color:var(--paper-dim)}
+  .hero-meta{position:absolute;bottom:40px;left:32px;right:32px;display:flex;justify-content:space-between;max-width:calc(var(--max) - 64px);margin:0 auto}
+  .arc-path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 2.6s .4s cubic-bezier(.6,.1,.2,1) forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .pulse{animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}
+
+  /* stats */
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:1fr 2fr}
+  .stat{padding:44px 28px 40px 0;border-right:1px solid var(--line)}
+  .stat:not(:first-child){padding-left:28px}
+  .stat:last-child{border-right:0}
+  .stat .n{font-family:var(--serif);font-size:54px;font-weight:300;letter-spacing:-.03em;line-height:1}
+  .stat .n sup{font-size:.45em;color:var(--red);vertical-align:super}
+  .stat .d{font-size:14px;color:var(--paper-dim);margin-top:12px;line-height:1.45;max-width:520px}
+
+  section{padding:140px 0}
+  .sec-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:72px}
+  .sec-head h2{font-family:var(--serif);font-weight:300;font-size:clamp(36px,4.4vw,60px);line-height:1.05;letter-spacing:-.025em;max-width:18ch}
+  .sec-head h2 em{font-style:italic;color:var(--red)}
+  .sec-head p{color:var(--paper-dim);max-width:600px;margin-top:20px}
+
+  /* advisory */
+  .niches{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+  .niche{padding:40px 36px 48px 0;border-right:1px solid var(--line);position:relative}
+  .niche:not(:first-child){padding-left:36px}
+  .niche:last-child{border-right:0}
+  .niche .num{font-family:var(--mono);font-size:12px;color:var(--red)}
+  .niche h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.15;margin:22px 0 16px;letter-spacing:-.01em}
+  .niche p{color:var(--paper-dim);font-size:15.5px}
+  .niche ul{list-style:none;margin-top:22px;font-size:14px;color:var(--paper-faint)}
+  .niche li{padding:8px 0;border-top:1px dashed var(--line)}
+  .niche li::before{content:"→ ";color:var(--red)}
+
+  /* FRRI */
+  #frri{background:#07080a;position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  #frri::before{content:"";position:absolute;inset:0;background:
+    linear-gradient(rgba(62,240,208,.04) 1px,transparent 1px) 0 0/100% 28px,
+    linear-gradient(90deg,rgba(62,240,208,.04) 1px,transparent 1px) 0 0/28px 100%;pointer-events:none}
+  .frri-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:72px;align-items:center;position:relative}
+  .frri-tag{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+  .frri-title{font-family:var(--mono);font-weight:500;font-size:clamp(40px,5vw,72px);line-height:.95;letter-spacing:-.03em;margin:22px 0 10px}
+  .frri-title .c{color:var(--cyan);text-shadow:0 0 24px rgba(62,240,208,.45)}
+  .frri-title .m{color:var(--magenta);text-shadow:0 0 24px rgba(255,61,139,.4)}
+  .frri-sub{font-family:var(--mono);font-size:14px;color:var(--paper-faint)}
+  .frri-copy{color:var(--paper-dim);margin:28px 0 32px;max-width:480px}
+  .frri-steps{display:grid;gap:1px;background:#1c2a2a;border:1px solid #1c2a2a;margin-bottom:36px}
+  .frri-step{background:#07080a;padding:16px 18px;display:grid;grid-template-columns:44px 1fr;gap:12px;font-size:14.5px}
+  .frri-step .k{font-family:var(--mono);color:var(--cyan)}
+  .frri-step b{font-weight:500;color:var(--paper)}
+  .frri-step span{color:var(--paper-faint)}
+  .btn-cyan{border:1px solid var(--cyan);color:var(--cyan);font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .btn-cyan:hover{background:var(--cyan);color:#07080a;box-shadow:0 0 30px rgba(62,240,208,.35)}
+
+  .term{border:1px solid #1f3332;background:linear-gradient(180deg,#0b1213,#080b0c);box-shadow:0 0 0 1px rgba(62,240,208,.05),0 40px 80px -20px rgba(0,0,0,.8),0 0 80px -30px rgba(62,240,208,.25);font-family:var(--mono);font-size:12.5px}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid #1f3332;color:var(--paper-faint)}
+  .term-bar i{width:9px;height:9px;border-radius:50%;background:#253534}
+  .term-bar i:first-child{background:var(--magenta)}
+  .term-bar .t{margin-left:10px;letter-spacing:.06em}
+  .term-body{padding:22px 20px;display:grid;grid-template-columns:150px 1fr;gap:22px}
+  .regions div{padding:7px 10px;color:var(--paper-faint);border-left:2px solid transparent}
+  .regions div.on{color:var(--cyan);border-color:var(--cyan);background:rgba(62,240,208,.06)}
+  .lanes{display:grid;gap:12px}
+  .lane{border:1px solid #1a2928;padding:12px 14px}
+  .lane .h{display:flex;justify-content:space-between;color:var(--paper-dim);margin-bottom:10px}
+  .lane .h em{font-style:normal;color:var(--magenta)}
+  .bar{height:6px;background:#12201f;position:relative;overflow:hidden}
+  .bar::after{content:"";position:absolute;inset:0;width:var(--w);background:linear-gradient(90deg,var(--cyan),rgba(62,240,208,.3))}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+  .tabs span{border:1px solid #1f3332;padding:5px 9px;color:var(--paper-faint);font-size:11px}
+  .tabs span.on{border-color:var(--cyan);color:var(--cyan)}
+  .cursor{display:inline-block;width:8px;height:14px;background:var(--cyan);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .proj-card{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap;border:1px solid var(--line);background:var(--ink-2);padding:44px 36px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+  .proj-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);transform-origin:top;transition:transform .4s}
+  .proj-card:hover{border-color:var(--paper-faint)}
+  .proj-card:hover::before{transform:scaleY(1)}
+  .proj-card h3{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,64px);letter-spacing:-.03em;line-height:1;margin:14px 0 12px}
+  .proj-desc{color:var(--paper-dim);max-width:560px}
+  .proj-go{font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px}
+
+  /* next project */
+  .next-card{border:1px dashed var(--line);padding:44px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;transition:border-color .3s}
+  .next-card:hover{border-color:var(--paper-faint)}
+  .next-card h3{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,38px);letter-spacing:-.02em;color:var(--paper-dim)}
+  .next-card h3 em{color:var(--red)}
+  .dots{animation:pulse 1.6s ease-in-out infinite}
+
+  /* work */
+  .work-list{border-top:1px solid var(--line)}
+  .work{display:grid;grid-template-columns:220px 1fr 280px;gap:40px;padding:38px 0;border-bottom:1px solid var(--line);transition:background .3s}
+  .work:hover{background:linear-gradient(90deg,transparent,var(--ink-2) 20%,var(--ink-2) 80%,transparent)}
+  .work .who{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-faint);padding-top:6px}
+  .work h3{font-family:var(--serif);font-weight:400;font-size:28px;letter-spacing:-.01em;line-height:1.2}
+  .work p{color:var(--paper-dim);font-size:15.5px;margin-top:10px;max-width:520px}
+  .work .res{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--paper);border-left:2px solid var(--red);padding-left:18px;align-self:center;line-height:1.35}
+
+  /* approach */
+  .approach{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .ap{background:var(--ink-2);border:1px solid var(--line);padding:36px 32px 40px;position:relative}
+  .ap .glyph{font-family:var(--kr);font-size:46px;color:var(--red);line-height:1;opacity:.9}
+  .ap h3{font-family:var(--serif);font-weight:400;font-size:25px;margin:22px 0 12px}
+  .ap p{color:var(--paper-dim);font-size:15.5px}
+  .pull{margin-top:80px;display:grid;grid-template-columns:220px 1fr;gap:40px}
+  .pull blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.25;letter-spacing:-.015em;max-width:24ch}
+  .pull blockquote em{color:var(--red)}
+
+  /* ecosystems */
+  .anatomy{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-bottom:120px}
+  .anat-fig svg{width:100%;height:auto;display:block}
+  .anat-fig figcaption{text-align:center;margin-top:18px}
+  .flow path{stroke-dasharray:4 5;animation:flow 1.6s linear infinite}
+  @keyframes flow{to{stroke-dashoffset:-18}}
+  .layer{border-top:1px solid var(--line);padding:26px 0 28px}
+  .layer-k{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+  .layer-k .kr{font-size:18px;margin-right:6px}
+  .layer h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:8px 0 10px}
+  .layer p{color:var(--paper-dim);font-size:15.5px}
+  .layer b{color:var(--paper);font-weight:500}
+  .hunt{margin-bottom:120px}
+  .hunt-head{display:grid;grid-template-columns:220px 1fr;gap:40px;margin-bottom:40px;align-items:baseline}
+  .hunt-head h3{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.02em;line-height:1.1}
+  .hunt-head h3 em{color:var(--red)}
+  .hunt-grid{display:grid;grid-template-columns:1fr 60px 1fr;align-items:stretch}
+  .hunt-card{background:var(--ink-2);border:1px solid var(--line);padding:32px 32px 36px}
+  .hunt-card.whale{border-color:rgba(226,69,47,.35);background:linear-gradient(180deg,rgba(226,69,47,.06),var(--ink-2) 60%)}
+  .hunt-ill{width:100%;max-width:280px;height:auto;margin-bottom:22px}
+  .hunt-step{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-faint)}
+  .hunt-card h4{font-family:var(--serif);font-weight:400;font-size:28px;margin:8px 0 12px}
+  .hunt-card p{color:var(--paper-dim);font-size:15.5px}
+  .hunt-card dl{display:grid;grid-template-columns:70px 1fr;gap:8px 12px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line);font-size:14px}
+  .hunt-card dt{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);padding-top:3px}
+  .hunt-card dd{color:var(--paper-faint)}
+  .hunt-arrow{display:flex;align-items:center;justify-content:center}
+  .hunt-arrow span{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--red)}
+  .hunt-sub{grid-column:2;color:var(--paper-dim);margin-top:-24px}
+  .exec{display:grid;grid-template-columns:220px 1fr;gap:40px}
+  .exec blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(26px,3vw,40px);line-height:1.25;letter-spacing:-.015em;max-width:24ch}
+  .exec blockquote em{color:var(--red)}
+  .exec-row{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+  .ex{border-top:1px solid var(--line);padding-top:18px}
+  .ex p{color:var(--paper-dim);font-size:15px;margin-top:10px}
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border:1px solid var(--line);position:relative}
+  .ph{padding:24px 24px 26px;border-right:1px solid var(--line);position:relative}
+  .ph:nth-child(3){border-right:0}
+  .ph:not(:nth-child(3))::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;background:var(--ink);border-top:1px solid var(--line);border-right:1px solid var(--line);transform:translateY(-50%) rotate(45deg);z-index:1}
+  .ph-n{font-family:var(--serif);font-size:26px}
+  .ph:nth-child(3) .ph-n{color:var(--red)}
+  .ph p{color:var(--paper-dim);font-size:14.5px;margin-top:6px}
+  .ph-loop{grid-column:1/-1;border-top:1px solid var(--line);padding:14px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-faint);display:flex;gap:12px;justify-content:center}
+  .ph-loop span{color:var(--paper)}
+
+  /* maxims */
+  .maxim{display:flex;align-items:center;gap:48px;margin-top:96px;padding-top:40px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .maxim .ko{font-family:var(--kr);font-weight:600;font-size:clamp(44px,5.4vw,80px);line-height:1;letter-spacing:.04em;color:rgba(236,230,218,.16)}
+  .maxim .hz{font-family:var(--kr);font-size:15px;letter-spacing:.5em;color:var(--red);margin-top:14px}
+  .maxim .en{color:var(--paper-dim);font-size:16px;max-width:380px;border-left:1px solid var(--line);padding-left:28px}
+  .maxim .en em{display:block;font-family:var(--serif);font-size:21px;color:var(--paper);margin-bottom:6px}
+  .bg-hz{font-size:.26em;letter-spacing:.5em;text-align:right;margin-top:.1em;color:rgba(226,69,47,.06)}
+
+  /* writing */
+  .posts{border-top:1px solid var(--line)}
+  .post{display:grid;grid-template-columns:220px 1fr 40px;gap:40px;padding:28px 0;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .25s}
+  .post:hover{padding-left:12px}
+  .post:hover .arr{color:var(--red);transform:translateX(4px)}
+  .post .date{font-family:var(--mono);font-size:12px;color:var(--paper-faint);letter-spacing:.08em}
+  .post h3{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:-.01em}
+  .post .arr{color:var(--paper-faint);transition:all .25s;text-align:right}
+
+  .all-posts{display:inline-block;margin-top:32px;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);border-bottom:1px solid var(--red);padding-bottom:4px}
+
+  .gstrip{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .gstrip a{display:block;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+  .gstrip img{width:100%;height:100%;object-fit:cover;filter:grayscale(.5);transition:filter .4s,transform .6s}
+  .gstrip a:hover img{filter:none;transform:scale(1.04)}
+  @media(max-width:700px){.gstrip{grid-template-columns:repeat(3,1fr)}.gstrip a:nth-child(n+4){display:none}}
+
+  /* now */
+  #now{padding:100px 0}
+  .now-grid{display:grid;grid-template-columns:220px 1fr 1fr;gap:40px}
+  .now-item{border-top:1px solid var(--line);padding-top:24px}
+  .now-item .label{margin-bottom:14px;display:block}
+  .now-item h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.25}
+  .now-item p{color:var(--paper-dim);font-size:15.5px;margin-top:10px}
+
+  /* contact */
+  #contact{padding:160px 0 60px;border-top:1px solid var(--line);position:relative;overflow:hidden}
+  #contact h2{font-family:var(--serif);font-weight:300;font-size:clamp(56px,9vw,140px);line-height:.92;letter-spacing:-.04em}
+  #contact h2 em{color:var(--red)}
+  .contact-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-top:56px;flex-wrap:wrap}
+  .contact-row p{color:var(--paper-dim);max-width:460px}
+  .socials{display:flex;gap:28px;font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .socials a{color:var(--paper-dim);border-bottom:1px solid var(--line);padding-bottom:4px}
+  .socials a:hover{color:var(--red);border-color:var(--red)}
+  footer{display:flex;justify-content:space-between;margin-top:120px;padding-top:28px;border-top:1px solid var(--line)}
+  .bg-kr{position:absolute;right:-2%;bottom:2%;font-family:var(--kr);font-size:clamp(110px,17vw,260px);white-space:nowrap;letter-spacing:.04em;color:rgba(236,230,218,.025);line-height:1;pointer-events:none;font-weight:600}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+
+  @media (max-width:980px){
+    .anatomy,.hunt-head,.exec{grid-template-columns:1fr;gap:28px}
+    .hunt-grid{grid-template-columns:1fr}
+    .hunt-arrow{padding:14px 0}
+    .hunt-sub{grid-column:1;margin-top:0}
+    .exec-row,.phases{grid-template-columns:1fr}
+    .ph{border-right:0;border-bottom:1px solid var(--line)}
+    .ph::after{display:none}
+    .links{display:none}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+    .stat{border-bottom:1px solid var(--line)}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(3){padding-left:0}
+    .sec-head,.pull,.now-grid{grid-template-columns:1fr;gap:16px}
+    .niches,.approach{grid-template-columns:1fr}
+    .niche,.niche:not(:first-child){padding:36px 0;border-right:0;border-bottom:1px solid var(--line)}
+    .frri-grid{grid-template-columns:1fr;gap:48px}
+    .work{grid-template-columns:1fr;gap:12px}
+    .post{grid-template-columns:1fr 30px;gap:8px 20px}
+    .post .date{grid-column:1/-1}
+    .hero-globe{width:130vw;right:-62vw;top:30%;opacity:.4}
+    .hero-meta{display:none}
+    section{padding:100px 0}
+  }
+  @media (max-width:560px){
+    .wrap{padding:0 22px}
+    .stats .wrap{grid-template-columns:1fr}
+    .stat,.stat:not(:first-child){padding:30px 0;border-right:0}
+    .term-body{grid-template-columns:1fr}
+    .regions{display:flex;flex-wrap:wrap;gap:4px}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.arc-path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" class="mark">MALESNIAK<span>.</span></a>
+    <div class="links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#work">Work</a>
+      <a href="#ecosystems">Building Ecosystems</a>
+      <a href="#writing">Writing</a>
+      <a href="/gallery/">Gallery</a>
+    </div>
+    <a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="cta-sm">LinkedIn ↗</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas class="hero-globe" id="globe" aria-hidden="true"></canvas>
+
+  <div class="wrap">
+    <h1 class="rv">Building bridges <em>from</em> Korea.</h1>
+    <div class="kr-line rv">서울에서 세계로, 20년</div>
+    <p class="lede rv">I’m an American who has called Seoul home since 2004. Since then I’ve worked inside Korea’s technology ecosystem, mostly at SK Telecom, taking products, partnerships and ventures from zero to one between Seoul and the rest of the world.</p>
+    <div class="hero-ctas rv">
+      <a href="#projects" class="btn btn-red">See projects →</a>
+      <a href="#work" class="btn btn-ghost">Selected work</a>
+    </div>
+  </div>
+  <div class="hero-meta label"><span>Seoul 37.57°N 126.98°E</span><span>EN · 한국어</span><span>Scroll ↓</span></div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat rv"><div class="n">20<sup>+</sup></div><div class="d">years living and working in Korea</div></div>
+    <div class="stat rv"><div class="n">7</div><div class="d">regions bridged from Seoul: East Asia, Southeast Asia, South Asia, the Middle East, Europe, North America, and Latin America &amp; the Caribbean</div></div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label rv"><b>01</b> — About</div>
+      <div>
+        <h2 class="rv">Two decades between <em>Korea</em> and everywhere else.</h2>
+        <p class="rv">I came to Korea in 2004 and stayed. Most of my career has been at SK Telecom, in business development, strategic partnerships and open innovation, working with Meta, SK Hynix, Samsung and Verizon, plus a few startups I co-founded along the way. I work in English and 한국어, often in the same meeting.</p>
+      </div>
+    </div>
+    <div class="niches">
+      <div class="niche rv">
+        <div class="num">/01</div>
+        <h3>Business development</h3>
+        <p>Taking new products and markets from zero to one: market entry, launches and new ventures between Korea, the US, India and beyond.</p>
+      </div>
+      <div class="niche rv">
+        <div class="num">/02</div>
+        <h3>Strategic partnerships</h3>
+        <p>Getting companies that don’t naturally cooperate to build something together, from carrier alliances to cross-border pilots.</p>
+      </div>
+      <div class="niche rv">
+        <div class="num">/03</div>
+        <h3>AI &amp; open innovation</h3>
+        <p>Startup sourcing, accelerators and, lately, taking AI from pilot to everyday operations inside large organizations.</p>
+      </div>
+    </div>
+    <div class="maxim rv">
+      <div class="mx-k"><div class="ko">수적천석</div><div class="hz">水滴石穿</div></div>
+      <p class="en"><em>Dripping water wears through stone.</em>Twenty years in one market. Most of what lasts in Korea is built by patience, not force.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-bottom:60px">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:0">
+      <div class="label rv"><b>02</b> — Projects</div>
+      <div><h2 class="rv">Things I build <em>for fun.</em></h2><p class="rv">Side projects, experiments and tools I make in my own time, usually with a lot of help from AI.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="frri">
+  <div class="wrap frri-grid">
+    <div>
+      <div class="frri-tag rv">// Project 01 · Side project</div>
+      <h2 class="frri-title rv"><span class="c">Fake Rabbit</span><br><span class="m">Real</span> Intelligence</h2>
+      <div class="frri-sub rv">FRRI — External Affairs Intelligence Dashboard</div>
+      <p class="frri-copy rv">A geopolitical news monitor I built for fun. FRRI watches a curated directory of news, government, think-tank and NGO sources, in their original languages, and surfaces only what those sources actually published.</p>
+      <div class="frri-steps rv">
+        <div class="frri-step"><span class="k">01</span><div><b>Scan</b> <span>— curated sources by World Bank region</span></div></div>
+        <div class="frri-step"><span class="k">02</span><div><b>Deep-read</b> <span>— full pages read, irrelevant items dropped</span></div></div>
+        <div class="frri-step"><span class="k">03</span><div><b>Verify</b> <span>— every signal checked against its source</span></div></div>
+      </div>
+      <a href="https://frri.malesniak.com" target="_blank" rel="noopener" class="btn btn-cyan rv">Open FRRI ↗</a>
+    </div>
+
+    <div class="term rv" aria-hidden="true">
+      <div class="term-bar"><i></i><i></i><i></i><span class="t">FRRI://external-affairs</span></div>
+      <div class="term-body">
+        <div class="regions">
+          <div class="on">East Asia &amp; Pacific</div>
+          <div>Latin America &amp; Carib.</div>
+          <div>North America</div>
+          <div>South Asia</div>
+          <div>Europe &amp; Central Asia</div>
+          <div>Middle East &amp; N. Africa</div>
+          <div>Sub-Saharan Africa</div>
+        </div>
+        <div class="lanes">
+          <div class="tabs"><span class="on">Intelligence</span><span>CAFTA-DR</span><span>US State</span><span>Think Tanks</span><span>NGO</span></div>
+          <div class="lane"><div class="h"><span>P · Political</span><em>scanning</em></div><div class="bar" style="--w:78%"></div></div>
+          <div class="lane"><div class="h"><span>E · Economic</span><em>deep-read</em></div><div class="bar" style="--w:54%"></div></div>
+          <div class="lane"><div class="h"><span>S · Social</span><em>verify</em></div><div class="bar" style="--w:36%"></div></div>
+          <div class="lane"><div class="h"><span>T · Technological</span><em>queued</em></div><div class="bar" style="--w:18%"></div></div>
+          <div style="color:var(--paper-faint);padding-top:4px">&gt; sources: native-language · live translation <span class="cursor"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="next" style="padding:60px 0 40px">
+  <div class="wrap">
+    <a class="proj-card rv" href="https://warren.ag" target="_blank" rel="noopener">
+      <div class="proj-l">
+        <span class="label"><b>//</b> Project 02 · Side project</span>
+        <h3>Warren</h3>
+        <p class="proj-desc">A new side project, now in the works. More soon.</p>
+      </div>
+      <span class="proj-go">Visit warren.ag ↗</span>
+    </a>
+    <div class="next-card rv" style="margin-top:20px">
+      <span class="label"><b>//</b> Project 03</span>
+      <h3>Next project <em>loading</em><span class="dots">…</span></h3>
+      <span class="label">Coming soon</span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label rv"><b>03</b> — Selected work</div>
+      <div><h2 class="rv">Zero-to-one, <em>on the record.</em></h2></div>
+    </div>
+    <div class="work-list">
+      <div class="work rv">
+        <div class="who">Global Sae-A Group</div>
+        <div><h3>Group AI Transition Committee</h3><p>Built a group-wide committee of technology leaders to share AI insights, take on hard manufacturing use cases and scout frontier startups across the value chain.</p></div>
+        <div class="res">Textile &amp; garment · Construction · Paper &amp; packaging.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">SK Telecom × Meta</div>
+        <div><h3>Meta Quest Market Development, Korea</h3><p>Built the first carrier resale partnership for Quest 2 during COVID-19 and helped kick off Korea’s metaverse wave, including the first Korean game on the official store.</p></div>
+        <div class="res">10,000+ sold in days. Korea became a top-5 Quest market.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">Global telcos</div>
+        <div><h3>Global Telco AI Alliance</h3><p>Helped create a cross-carrier alliance for generative AI among telecom operators, from first conversations through alignment on a shared agenda.</p></div>
+        <div class="res">Rival carriers on one generative-AI agenda.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">SK Hynix</div>
+        <div><h3>Computer-vision defect detection</h3><p>Ran the search for an ML partner and set up a six-month cross-border validation for semiconductor defect detection.</p></div>
+        <div class="res">Pilot targeting $100M in cost reduction.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">SKT · Verizon · Samsung</div>
+        <div><h3>IoT Cat-M1 chipset</h3><p>Coordinated two carriers, a chipmaker and startups around a shared low-power IoT chipset.</p></div>
+        <div class="res">Up to 50% chipset cost reduction.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">ADF Inc. · Korea → USA</div>
+        <div><h3>Application Development Factory</h3><p>Worked with more than a dozen product teams on go-to-market: business development, marketing tools and KPIs. Helped executives set up ADF Inc., a US entity for mobile app development and localization.</p></div>
+        <div class="res">12+ product teams taken to market, and a US entity stood up.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">SK Planet · Middle East</div>
+        <div><h3>Middle East joint venture, points &amp; payments</h3><p>Led a team of business development, product and engineering staff to bring SK Planet’s loyalty-points and payments capabilities to the Middle East through a joint venture.</p></div>
+        <div class="res">Korean loyalty and payments technology, taken to a new region.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">SK Planet</div>
+        <div><h3>India market entry, O2O &amp; mobile commerce</h3><p>Partner and investment vetting for entry into India’s mobile-commerce market.</p></div>
+        <div class="res">Led to an acquisition in Bangalore.</div>
+      </div>
+      <div class="work rv">
+        <div class="who">KAHIS</div>
+        <div><h3>Animal health, AI &amp; traceability</h3><p>Advised Korea Animal Health Integrated System on AI, IoT and supply-chain traceability, including groundwork for a US–Korea agtech and biosecurity corridor.</p></div>
+        <div class="res">Korea’s national animal-health platform, presented at APEC.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery-strip" style="padding:20px 0 100px">
+  <div class="wrap">
+    <div class="gstrip rv">
+      <a href="/gallery/"><img src="/gallery/img/photo-03-sm.jpg" alt="" loading="lazy"></a>
+      <a href="/gallery/"><img src="/gallery/img/photo-02-sm.jpg" alt="" loading="lazy"></a>
+      <a href="/gallery/"><img src="/gallery/img/photo-19-sm.jpg" alt="" loading="lazy"></a>
+      <a href="/gallery/"><img src="/gallery/img/photo-20-sm.jpg" alt="" loading="lazy"></a>
+      <a href="/gallery/"><img src="/gallery/img/photo-26-sm.jpg" alt="" loading="lazy"></a>
+    </div>
+    <a href="/gallery/" class="all-posts rv">See the gallery →</a>
+  </div>
+</section>
+
+<section id="ecosystems" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label rv"><b>04</b> — Building ecosystems</div>
+      <div>
+        <h2 class="rv">Ecosystems, <em>not</em> transactions.</h2>
+        <p class="rv">Collaboration is hard, and it is also how companies stay competitive. My model treats a company as a living body: a skeleton of core competencies, the muscles that connect them, and the senses that feel what’s happening outside.</p>
+      </div>
+    </div>
+
+    <!-- anatomy -->
+    <div class="anatomy">
+      <figure class="anat-fig rv" aria-label="Anatomy of a collaborative ecosystem">
+        <svg viewBox="0 0 520 520" fill="none">
+          <defs>
+            <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e2452f"/></marker>
+          </defs>
+          <circle cx="260" cy="260" r="246" stroke="#3a3f46" stroke-dasharray="2 7"/>
+          <circle cx="260" cy="260" r="176" stroke="#3a3f46"/>
+          <circle cx="260" cy="260" r="104" stroke="#e2452f" stroke-opacity=".6"/>
+          <circle cx="260" cy="260" r="104" fill="#e2452f" fill-opacity=".05"/>
+          <!-- inward signal arrows -->
+          <g stroke="#e2452f" stroke-width="1.2" marker-end="url(#ah)" class="flow">
+            <path d="M260 22 L260 78"/><path d="M466 380 L418 352"/><path d="M54 380 L102 352"/>
+          </g>
+          <!-- core: pentagon -->
+          <g font-family="JetBrains Mono" font-size="10.5" letter-spacing="1" fill="#ece6da" text-anchor="middle">
+            <polygon points="260,186 330,237 303,319 217,319 190,237" fill="#e2452f" fill-opacity=".08" stroke="#e2452f" stroke-opacity=".55"/>
+            <circle cx="260" cy="186" r="4" fill="#e2452f"/><circle cx="330" cy="237" r="4" fill="#e2452f"/><circle cx="303" cy="319" r="4" fill="#e2452f"/><circle cx="217" cy="319" r="4" fill="#e2452f"/><circle cx="190" cy="237" r="4" fill="#e2452f"/>
+            <text x="260" y="176">LEADERSHIP</text>
+            <text x="346" y="232" text-anchor="start">BUSINESS</text>
+            <text x="314" y="338" text-anchor="start">PRODUCT</text>
+            <text x="206" y="338" text-anchor="end">TECH</text>
+            <text x="174" y="232" text-anchor="end">INVEST</text>
+          </g>
+          <!-- supporting -->
+          <g font-family="JetBrains Mono" font-size="10" letter-spacing="1.5" fill="#a8a296" text-anchor="middle">
+            <rect x="196" y="74" width="128" height="22" fill="#131518" stroke="#3a3f46"/><text x="260" y="89">BIZ DEV</text>
+            <rect x="350" y="352" width="128" height="22" fill="#131518" stroke="#3a3f46" transform="rotate(-30 414 363)"/><text x="414" y="367" transform="rotate(-30 414 363)">PARTNERSHIPS</text>
+            <rect x="42" y="352" width="128" height="22" fill="#131518" stroke="#3a3f46" transform="rotate(30 106 363)"/><text x="106" y="367" transform="rotate(30 106 363)">OPEN INNOVATION</text>
+          </g>
+          <!-- external -->
+          <g font-family="JetBrains Mono" font-size="10" letter-spacing="2" fill="#6d6960" text-anchor="middle">
+            <text x="260" y="10">CUSTOMERS</text>
+            <text x="490" y="430" text-anchor="end">VENDORS</text>
+            <text x="30" y="430" text-anchor="start">PARTNERS</text>
+          </g>
+        </svg>
+        <figcaption class="label">Signals flow inward: senses → muscles → skeleton</figcaption>
+      </figure>
+
+      <div class="anat-layers">
+        <div class="layer rv">
+          <div class="layer-k"><span class="kr">骨</span> Skeleton</div>
+          <h3>Core competencies</h3>
+          <p>The load-bearing structure: <b>Business</b> owns the P&amp;L, acquisition and revenue. <b>Product</b> owns activation, retention and referral. <b>Technology</b> builds and keeps renewing the infrastructure. <b>Leadership</b> sets the mission and priorities and answers for the outcome. <b>Investment</b> finds and secures strategic and financial opportunities.</p>
+        </div>
+        <div class="layer rv">
+          <div class="layer-k"><span class="kr">筋</span> Muscles</div>
+          <h3>Supporting functions</h3>
+          <p>What moves the skeleton. <b>Business development</b> finds the path to new growth and builds consensus to take it. <b>Strategic partnerships</b> create and run key accounts with complementary goals. <b>Open innovation</b> sources startups and teams for pilots or investment.</p>
+        </div>
+        <div class="layer rv">
+          <div class="layer-k"><span class="kr">感</span> Senses</div>
+          <h3>External parties</h3>
+          <p><b>Customers</b> (B2B, B2C, B2B2C), <b>vendors</b> who supply what the company can’t do without, and <b>partners</b>: non-competitors who gain from working together, with or without a transaction. They feel the market first, and the muscles carry that signal inward.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- net then whales -->
+    <div class="hunt">
+      <div class="hunt-head rv">
+        <span class="label"><b>→</b> Finding opportunities</span>
+        <h3>Cast a net, <em>or hunt a whale.</em></h3>
+        <p class="hunt-sub">Neither comes first. The objective decides, and sometimes the answer is both.</p>
+      </div>
+      <div class="hunt-grid">
+        <div class="hunt-card rv">
+          <svg viewBox="0 0 240 110" class="hunt-ill" fill="none" aria-hidden="true">
+            <path d="M20 20 Q120 110 220 20" stroke="#6d6960"/>
+            <g stroke="#3a3f46">
+              <path d="M40 30 L60 90"/><path d="M70 40 L80 96"/><path d="M100 46 L102 100"/><path d="M140 46 L138 100"/><path d="M170 40 L160 96"/><path d="M200 30 L180 90"/>
+              <path d="M30 40 Q120 100 210 40"/><path d="M45 60 Q120 112 195 60"/><path d="M60 80 Q120 120 180 80"/>
+            </g>
+            <g fill="#ece6da"><circle cx="78" cy="62" r="2.5"/><circle cx="116" cy="78" r="2.5"/><circle cx="150" cy="66" r="2.5"/><circle cx="96" cy="90" r="2"/><circle cx="134" cy="92" r="2"/><circle cx="165" cy="80" r="2"/></g>
+          </svg>
+          <div class="hunt-step">The fisherman · when you need breadth</div>
+          <h4>Casting a wide net</h4>
+          <p>Explore broadly. Many small bets teach the organization new technologies, keep it adapting to the market, and sometimes produce an outsized surprise.</p>
+          <dl><dt>Risk</dt><dd>More uncertainty</dd><dt>Needs</dt><dd>A steady pipeline, plus the judgment to evaluate and commercialize what you catch</dd></dl>
+        </div>
+        <div class="hunt-arrow rv" aria-hidden="true"><span>or</span></div>
+        <div class="hunt-card whale rv">
+          <svg viewBox="0 0 240 110" class="hunt-ill" fill="none" aria-hidden="true">
+            <path d="M40 74 Q70 40 130 44 Q180 46 196 70 Q204 58 222 54 Q214 70 222 86 Q204 82 196 76 Q170 98 110 94 Q60 92 40 74Z" stroke="#e2452f" fill="#e2452f" fill-opacity=".07"/>
+            <circle cx="70" cy="66" r="2.5" fill="#e2452f"/>
+            <path d="M10 14 L92 58" stroke="#ece6da" stroke-width="1.5"/><path d="M92 58 L80 48 M92 58 L78 58" stroke="#ece6da" stroke-width="1.5"/>
+            <path d="M0 102 Q30 96 60 102 T120 102 T180 102 T240 102" stroke="#3a3f46"/>
+          </svg>
+          <div class="hunt-step">The harpooner · when you need one key player</div>
+          <h4>Hunting whales</h4>
+          <p>Pick one key player in the industry and go deep. Landing one creates synergies across the business, but first you have to get inside the organization with a sharp focus and build a real working relationship.</p>
+          <dl><dt>Needs</dt><dd>A clear value proposition, strong negotiation and the stamina to navigate a complex organization</dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <!-- execution -->
+    <div class="exec">
+      <div class="label rv"><b>→</b> Execution</div>
+      <div>
+        <blockquote class="rv">Innovation velocity is force <em>and</em> direction. Most organizations have plenty of the first and not enough of the second.</blockquote>
+        <div class="exec-row">
+          <div class="ex rv"><span class="label">Force</span><p>Time, budget and people. Necessary, never enough on its own. The riskier the bet, the more force it needs.</p></div>
+          <div class="ex rv"><span class="label">Direction</span><p>Focus and priorities: partner for new capabilities, build greenfield ventures inside, or acquire.</p></div>
+          <div class="ex rv"><span class="label">Inside-out ↔ Outside-in</span><p>Balance incremental bets built on what you already have with disruptive ones driven by customers and the market.</p></div>
+        </div>
+        <div class="phases rv">
+          <div class="ph"><span class="ph-n">Start</span><p>Latitude to learn and pivot. Fail fast and cheap.</p></div>
+          <div class="ph"><span class="ph-n">Grow</span><p>Repeatable early traction; refine the product and model.</p></div>
+          <div class="ph"><span class="ph-n">Scale</span><p>Commercial success and integration. Only after viability is proven.</p></div>
+          <div class="ph-loop"><span>Learn</span>→<span>Validate</span>→<span>Deliver</span>↺</div>
+        </div>
+      </div>
+    </div>
+    <div class="maxim rv">
+      <div class="mx-k"><div class="ko">동주공제</div><div class="hz">同舟共濟</div></div>
+      <p class="en"><em>In the same boat, crossing together.</em>Even rivals cross the river as one crew when the current is strong enough.</p>
+    </div>
+  </div>
+</section>
+
+<section id="writing" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label rv"><b>05</b> — Writing</div>
+      <div><h2 class="rv">Notes from <em>the field.</em></h2></div>
+    </div>
+    <div class="posts">
+      <!--LATEST_POSTS-->
+      <a class="post rv" href="https://www.malesniak.com/blog/the-water-we-owe-the-land"><span class="date">JUN 2026</span><h3>The Water We Owe the Land</h3><span class="arr">→</span></a>
+      <a class="post rv" href="https://www.malesniak.com/blog/the-autonomous-future-of-telecom"><span class="date">MAR 2026</span><h3>The Autonomous Future of Telecom</h3><span class="arr">→</span></a>
+      <a class="post rv" href="https://www.malesniak.com/blog/silver-tsunami-and-telecom"><span class="date">JUN 2025</span><h3>Silver Tsunami and Telecom</h3><span class="arr">→</span></a>
+      <a class="post rv" href="https://www.malesniak.com/blog/how-enterprise-is-leading-ai"><span class="date">MAR 2025</span><h3>How Enterprise is Leading AI</h3><span class="arr">→</span></a>
+      <a class="post rv" href="https://www.linkedin.com/in/malesniak"><span class="date">WEEKLY</span><h3>New essays every Sunday on LinkedIn</h3><span class="arr">→</span></a>
+    
+      <!--/LATEST_POSTS-->
+    </div>
+    <a href="/blog/" class="all-posts rv">All writing →</a>
+    <div class="maxim rv">
+      <div class="mx-k"><div class="ko">온고지신</div><div class="hz">溫故知新</div></div>
+      <p class="en"><em>Revisit the old to understand the new.</em>Some of these posts go back to 2014. The technology has changed; the patterns mostly haven’t.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="bg-kr" aria-hidden="true"><div>화이부동</div><div class="bg-hz">和而不同</div></div>
+  <div class="wrap" style="position:relative">
+    <div class="label rv"><b>06</b> — Contact</div>
+    <h2 class="rv" style="margin-top:30px">Say <em>hello.</em><br><span class="kr" style="font-size:.5em;color:var(--paper-faint)">안녕하세요</span></h2>
+    <div class="contact-row">
+      <p class="rv">The easiest way to reach me is LinkedIn. English or 한국어, either works.</p>
+      <div class="socials rv">
+        <a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.instagram.com/malesniak" target="_blank" rel="noopener">Instagram ↗</a>
+      </div>
+    </div>
+    <footer class="label">
+      <span>© 2026 MALESNIAK</span>
+      <span><span class="kr">화이부동 和而不同</span> · harmony without uniformity</span>
+      <span>Seoul · <span class="kr">서울</span></span>
+    </footer>
+  </div>
+</section>
+
+<script>
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40),{passive:true});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
+
+/* globe */
+(()=>{
+  const cv=document.getElementById('globe'); if(!cv) return;
+  const ctx=cv.getContext('2d'); const D=Math.PI/180;
+  let W,H,R,cx,cy,dpr;
+  function size(){dpr=Math.min(devicePixelRatio||1,2);const r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);R=Math.min(W,H)*.40;cx=W*.5;cy=H*.5}
+  size(); addEventListener('resize',size);
+  const SEOUL=[37.57,126.98];
+  const DEST=[[37.77,-122.42],[47.61,-122.33],[40.71,-74.0],[34.05,-118.24],[19.43,-99.13],[14.63,-90.51],[-23.55,-46.63],[51.51,-0.13],[50.11,8.68],[25.2,55.27],[-1.29,36.82],[12.97,77.59],[21.03,105.85],[-6.2,106.85],[1.35,103.82],[-33.87,151.21],[35.68,139.69],[21.31,-157.86],[41.59,-93.62],[22.32,114.17]];
+  const vec=(la,lo)=>[Math.cos(la*D)*Math.cos(lo*D),Math.cos(la*D)*Math.sin(lo*D),Math.sin(la*D)];
+  const ll=v=>[Math.asin(Math.max(-1,Math.min(1,v[2])))/D,Math.atan2(v[1],v[0])/D];
+  let lat0=30*D,lon0=140*D;
+  function proj(la,lo,r=1){la*=D;lo*=D;const c=Math.cos(la),dl=lo-lon0;
+    const x=c*Math.sin(dl),y=Math.cos(lat0)*Math.sin(la)-Math.sin(lat0)*c*Math.cos(dl),z=Math.sin(lat0)*Math.sin(la)+Math.cos(lat0)*c*Math.cos(dl);
+    return {x:cx+R*r*x,y:cy-R*r*y,vis:z>0||(x*x+y*y)*r*r>1.0,z}}
+  // fibonacci dots
+  const dots=[];const N=1500;for(let i=0;i<N;i++){const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),t=i*2.39996;dots.push(ll([r*Math.cos(t),r*Math.sin(t),y]))}
+  const a0=vec(...SEOUL);
+  const arcs=DEST.map((d,i)=>{const b=vec(...d);const om=Math.acos(Math.max(-1,Math.min(1,a0[0]*b[0]+a0[1]*b[1]+a0[2]*b[2])));
+    const pts=[];const n=90;for(let k=0;k<=n;k++){const t=k/n,s1=Math.sin((1-t)*om)/Math.sin(om),s2=Math.sin(t*om)/Math.sin(om);
+      const v=[a0[0]*s1+b[0]*s2,a0[1]*s1+b[1]*s2,a0[2]*s1+b[2]*s2];pts.push([...ll(v),1+Math.sin(Math.PI*t)*(.03+om*.05)])}
+    return {pts,start:i*420+Math.random()*900,dur:2600+om*900,dest:d}});
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function line(pts,stroke,w){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.beginPath();let pen=false;
+    for(const p of pts){const q=proj(p[0],p[1],p[2]||1);if(q.vis){pen?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);pen=true}else pen=false}ctx.stroke()}
+  function frame(ms){
+    lon0=(140+12*Math.sin(ms*.00006))*D;
+    ctx.clearRect(0,0,W,H);
+    const g=ctx.createRadialGradient(cx-R*.3,cy-R*.35,R*.1,cx,cy,R*1.25);
+    g.addColorStop(0,'rgba(236,230,218,.06)');g.addColorStop(.75,'rgba(236,230,218,.015)');g.addColorStop(1,'rgba(226,69,47,0)');
+    ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.25,0,7);ctx.fill();
+    ctx.strokeStyle='rgba(236,230,218,.14)';ctx.lineWidth=1;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();
+    for(let la=-60;la<=60;la+=30){const p=[];for(let lo=-180;lo<=180;lo+=4)p.push([la,lo]);line(p,'rgba(236,230,218,.06)',1)}
+    for(let lo=-180;lo<180;lo+=30){const p=[];for(let la=-90;la<=90;la+=4)p.push([la,lo]);line(p,'rgba(236,230,218,.06)',1)}
+    for(const d of dots){const q=proj(d[0],d[1]);if(q.z>0){ctx.fillStyle=`rgba(236,230,218,${.05+q.z*.22})`;ctx.fillRect(q.x,q.y,1.2,1.2)}}
+    // bridges: permanent spans with two-way traffic
+    for(const a of arcs){
+      const n=a.pts.length-1;
+      const fade=still?1:Math.min(1,Math.max(0,(ms-a.start*.35)/1800));
+      if(fade<=0) continue;
+      line(a.pts,`rgba(226,69,47,${.32*fade})`,1.1);
+      // destination node
+      const e=proj(a.dest[0],a.dest[1]);
+      if(e.vis){ctx.fillStyle=`rgba(236,230,218,${.55*fade})`;ctx.beginPath();ctx.arc(e.x,e.y,2,0,7);ctx.fill();
+        ctx.strokeStyle=`rgba(236,230,218,${.15*fade})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(e.x,e.y,5,0,7);ctx.stroke()}
+      if(still) continue;
+      // soft pulses travelling both ways
+      const period=a.dur*2.2;
+      for(const [dir,off] of [[1,0],[-1,.5]]){
+        let t=(((ms+a.start)/period)+off)%1; if(dir<0) t=1-t;
+        const c=Math.floor(t*n);
+        for(let k=Math.max(0,c-6);k<=Math.min(n-1,c+6);k++){const p=proj(...a.pts[k]),q=proj(...a.pts[k+1]);if(!p.vis||!q.vis)continue;
+          const w=1-Math.abs(k-c)/7;ctx.strokeStyle=`rgba(255,190,170,${.55*w*fade})`;ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke()}
+      }
+    }
+    // seoul
+    const s=proj(...SEOUL);const pu=still?0:(ms%2400)/2400;
+    for(const off of [0,.5]){const k=(pu+off)%1;ctx.strokeStyle=`rgba(226,69,47,${.8*(1-k)})`;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(s.x,s.y,6+k*30,0,7);ctx.stroke()}
+    ctx.fillStyle='#e2452f';ctx.shadowColor='#e2452f';ctx.shadowBlur=18;ctx.beginPath();ctx.arc(s.x,s.y,5.5,0,7);ctx.fill();ctx.shadowBlur=0;
+    ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,2,0,7);ctx.fill();
+    if(innerWidth>=700){ctx.strokeStyle='rgba(226,69,47,.6)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(s.x+10,s.y+10);ctx.lineTo(s.x+40,s.y+40);ctx.lineTo(s.x+120,s.y+40);ctx.stroke();
+    ctx.textAlign='left';ctx.fillStyle='#ece6da';ctx.font='500 13px "JetBrains Mono",monospace';ctx.fillText('SEOUL',s.x+48,s.y+32);
+    ctx.fillStyle='#e2452f';ctx.font='600 15px "Noto Serif KR",serif';ctx.fillText('서울',s.x+48,s.y+60);}
+    if(!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

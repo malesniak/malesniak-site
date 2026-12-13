@@ -1,0 +1,6 @@
+# Old Squarespace addresses -> new site, so existing links keep working
+/about-3              /#about        301
+/buildingecosystems   /#ecosystems   301
+/home                 /              301
+/home-1               /              301
+/cart                 /              301
