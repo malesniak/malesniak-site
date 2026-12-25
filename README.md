@@ -11,6 +11,12 @@ The MALESNIAK site. Hosted on Netlify.
 
 Photos for posts go in `posts/images/` and are used as `/blog/images/name.jpg`.
 
+## Posts with a video
+
+1. Upload the video to YouTube as **Unlisted** (Private videos do not play on the site).
+2. Add `youtube:` with the video link to the post header, and publish the post.
+3. Check the post, then switch the video to **Public**.
+
 ## Files
 
 - `index.html` — the homepage

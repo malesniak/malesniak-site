@@ -13,6 +13,20 @@ const MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV
 const shortDate = d => `${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
 const longDate = d => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 
+// --- YouTube ----------------------------------------------------------------
+// "youtube:" in a post header takes a video ID or any normal YouTube link.
+const SITE = 'https://malesniak.com';
+function youtubeId(v, file) {
+  if (!v) return '';
+  const m = v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})(?![\w-])/) || v.match(/^([\w-]{11})$/);
+  if (!m) throw new Error(`${path.basename(file)}: "youtube: ${v}" is not a YouTube link or video ID`);
+  return m[1];
+}
+const player = p => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}" title="${esc(p.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+  <a class="watch label" href="https://www.youtube.com/watch?v=${p.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`;
+// picture for link previews: the cover if there is one, otherwise the video thumbnail
+const preview = p => p.cover ? new URL(p.cover, SITE).href : p.video ? `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg` : '';
+
 // --- read posts -----------------------------------------------------------
 function parse(file) {
   const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
@@ -27,7 +41,7 @@ function parse(file) {
   if (!meta.title) throw new Error(`${path.basename(file)}: needs a title`);
   if (!meta.date || isNaN(new Date(meta.date))) throw new Error(`${path.basename(file)}: needs a date like 2026-12-13`);
   const slug = meta.slug || path.basename(file, '.md');
-  return { ...meta, slug, date: new Date(meta.date), html: marked.parse(m[2]), draft: meta.draft === 'true' };
+  return { ...meta, slug, video: meta.draft === 'true' ? '' : youtubeId(meta.youtube, file), date: new Date(meta.date), html: marked.parse(m[2]), draft: meta.draft === 'true' };
 }
 
 const posts = fs.existsSync(POSTS)
@@ -36,7 +50,7 @@ const posts = fs.existsSync(POSTS)
 posts.sort((a, b) => b.date - a.date);
 
 // --- shared page shell ------------------------------------------------------
-const shell = (title, desc, body) => `<!DOCTYPE html>
+const shell = (title, desc, body, image = '') => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -44,7 +58,9 @@ const shell = (title, desc, body) => `<!DOCTYPE html>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
+<meta property="og:description" content="${esc(desc)}">${image ? `
+<meta property="og:image" content="${esc(image)}">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
@@ -77,6 +93,9 @@ article h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.5vw,6
 article .sub{font-size:20px;color:var(--paper-dim);line-height:1.5}
 article .meta{margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
 .cover{width:100%;margin:48px 0 0;border:1px solid var(--line)}
+.video{position:relative;margin:48px 0 0;aspect-ratio:16/9;background:var(--paper);border:1px solid var(--line)}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.watch{display:inline-block;margin-top:14px}.watch:hover{color:var(--red)}
 .body{margin-top:48px;font-size:18.5px;line-height:1.75;color:#2a2926}
 .body>*+*{margin-top:1.15em}
 .body h2{font-family:var(--serif);font-weight:400;font-size:32px;letter-spacing:-.015em;line-height:1.2;margin-top:2em;color:var(--paper)}
@@ -106,7 +125,7 @@ ${body}
 </body>
 </html>`;
 
-const row = p => `<a class="post" href="/blog/${p.slug}/"><span class="date">${shortDate(p.date)}</span><div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div><span class="arr">→</span></a>`;
+const row = p => `<a class="post" href="/blog/${p.slug}/"><span class="date">${shortDate(p.date)}${p.video ? ' · <b style="color:var(--red);font-weight:500">VIDEO</b>' : ''}</span><div><h3>${esc(p.title)}</h3>${p.summary ? `<p>${esc(p.summary)}</p>` : ''}</div><span class="arr">→</span></a>`;
 
 // --- write output -----------------------------------------------------------
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -188,10 +207,10 @@ for (const p of posts) {
   <h1>${esc(p.title)}</h1>
   ${p.summary && !dupSummary(p) ? `<p class="sub">${esc(p.summary)}</p>` : ''}
   <div class="meta label">${longDate(p.date)} · Michael A. Lesniak</div>
-  ${p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ''}
+  ${p.video ? player(p) : p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ''}
   <div class="body">${p.html}</div>
   <a href="/blog/" class="back">← All writing</a>
-</article>`));
+</article>`, preview(p)));
 }
 
 // redirects from old Squarespace post addresses to the new ones
