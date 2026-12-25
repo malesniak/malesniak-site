@@ -31,7 +31,7 @@
   .label b{color:var(--red);font-weight:500}
   .kr{font-family:var(--kr)}
 
-  .nav-r{display:flex;align-items:center;gap:14px}
+  .nav-r{display:flex;align-items:center;gap:10px}
   .lang{display:flex;border:1px solid var(--line);background:none;cursor:pointer;font-family:var(--mono);font-size:12px;padding:0}
   .lang span{padding:9px 11px;color:var(--paper-faint);transition:all .2s}
   .lang span.on{background:var(--paper);color:var(--ink)}
@@ -47,6 +47,10 @@
   .links a:hover{color:var(--paper)}
   .cta-sm{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:10px 16px;transition:all .2s}
   .cta-sm:hover{border-color:var(--red);color:var(--red)}
+
+  .cta-sm{white-space:nowrap}
+  .cta-sm .ls{display:none}
+  @media(max-width:700px){.cta-sm{padding:9px 10px}.cta-sm .lf{display:none}.cta-sm .ls{display:inline;text-transform:none}.nav-r{gap:6px}.lang span{padding:8px 9px}}
 
   /* hero */
   .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:140px 0 80px}
@@ -280,7 +284,8 @@
       <a href="/gallery/">Gallery</a>
     </div>
     <div class="nav-r"><button class="lang" id="lang" type="button" aria-label="Switch language"><span data-l="en">EN</span><span data-l="ko">한</span></button>
-    <a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="cta-sm">LinkedIn ↗</a></div>
+    <a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="cta-sm"><span class="lf">LinkedIn</span><span class="ls">in</span> ↗</a>
+    <a href="https://www.youtube.com/@malesniak" target="_blank" rel="noopener" class="cta-sm"><span class="lf">YouTube</span><span class="ls">YT</span> ↗</a></div>
   </div>
 </nav>
 
@@ -623,6 +628,7 @@
       <p class="rv" data-ko="LinkedIn으로 연락 주시는 게 가장 빠릅니다. 한국어든 영어든 편하게 하세요.">The easiest way to reach me is LinkedIn. English or 한국어, either works.</p>
       <div class="socials rv">
         <a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://www.youtube.com/@malesniak" target="_blank" rel="noopener">YouTube ↗</a>
       </div>
     </div>
     <footer class="label">

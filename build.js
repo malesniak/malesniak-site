@@ -100,7 +100,7 @@ footer{max-width:1180px;margin:120px auto 0;padding:28px 32px 48px;display:flex;
 <body>
 <nav><div class="wrap"><a href="/" class="mark">MALESNIAK<span>.</span></a>
 <div class="links"><a href="/#about">About</a><a href="/#projects">Projects</a><a href="/#work">Work</a><a href="/#ecosystems">Building Ecosystems</a><a href="/blog/">Writing</a><a href="/gallery/">Gallery</a></div>
-<div class="nav-r"><a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="label" style="color:var(--paper)">LinkedIn ↗</a></div></div></nav>
+<div class="nav-r"><a href="https://www.linkedin.com/in/malesniak" target="_blank" rel="noopener" class="label" style="color:var(--paper)">LinkedIn ↗</a><a href="https://www.youtube.com/@malesniak" target="_blank" rel="noopener" class="label" style="color:var(--paper)">YouTube ↗</a></div></div></nav>
 ${body}
 <footer class="label"><span>© ${new Date().getFullYear()} MALESNIAK</span><span>Seoul · 서울</span></footer>
 </body>
