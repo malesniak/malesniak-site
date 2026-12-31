@@ -24,6 +24,8 @@ function youtubeId(v, file) {
 }
 const player = p => `<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${p.video}" title="${esc(p.title)}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
   <a class="watch label" href="https://www.youtube.com/watch?v=${p.video}" target="_blank" rel="noopener">Watch on YouTube ↗</a>`;
+// "video_at: end" puts the player below the text and keeps the cover on top
+const videoLast = p => p.video_at === 'end';
 // picture for link previews: the cover if there is one, otherwise the video thumbnail
 const preview = p => p.cover ? new URL(p.cover, SITE).href : p.video ? `https://i.ytimg.com/vi/${p.video}/hqdefault.jpg` : '';
 
@@ -207,8 +209,9 @@ for (const p of posts) {
   <h1>${esc(p.title)}</h1>
   ${p.summary && !dupSummary(p) ? `<p class="sub">${esc(p.summary)}</p>` : ''}
   <div class="meta label">${longDate(p.date)} · Michael A. Lesniak</div>
-  ${p.video ? player(p) : p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ''}
+  ${p.video && !videoLast(p) ? player(p) : p.cover ? `<img class="cover" src="${esc(p.cover)}" alt="">` : ''}
   <div class="body">${p.html}</div>
+  ${p.video && videoLast(p) ? player(p) : ''}
   <a href="/blog/" class="back">← All writing</a>
 </article>`, preview(p)));
 }

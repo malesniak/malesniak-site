@@ -3,6 +3,8 @@ title: K-Beauty's Hard Part Is Staying
 date: 2026-12-25
 summary: Exports are setting records this Christmas. Most of the companies that start exporting still don't last three years.
 cover: /blog/images/k-beauty-christmas-cover.jpg
+youtube: https://youtu.be/PAv2zN24lAI
+video_at: end
 ---
 
 If somebody in your house unwrapped a Korean face cream this morning, you are part of a record.
